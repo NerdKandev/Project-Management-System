@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import { connectDB } from './config/database';
 import { AppError } from './utils/AppError';
 import { globalErrorHandler } from './middlewares/error.middleware';
+import userRouter from './routes/user.route';
 
 // Load biến môi trường từ .env
 dotenv.config();
@@ -18,6 +19,9 @@ app.use(express.json());
 
 //KẾT NỐI DATABASE
 connectDB();
+
+//ROUTES
+app.use('/api/v1/auth', userRouter);
 
 // Xử lý các Route không tồn tại (404 Not Found)
 app.all('*', (req: Request, res: Response, next: NextFunction) => {
